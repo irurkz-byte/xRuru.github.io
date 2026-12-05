@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruru – WoW-Streamer und Entwickler von AllYouNeed</title>
+<meta name="description" content="Ruru streamt World of Warcraft auf Twitch und entwickelt das Addon AllYouNeed für WoW Forever. Stream, Addon und Discord-Community an einem Ort.">
+<meta name="theme-color" content="#140a24">
+<meta property="og:title" content="Ruru – WoW auf Twitch">
+<meta property="og:description" content="Stream, Addon AllYouNeed und Discord-Community.">
+<meta property="og:image" content="logo.webp">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="Cardo-Bold.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* ============================================================
+   ANPASSEN: Deine Links stehen weiter unten im HTML und sind mit
+   „ANPASSEN“ markiert (Discord-Einladung, CurseForge, TikTok).
+   ============================================================ */
+@font-face{font-family:"Cardo";src:url(Cardo-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Cardo";src:url(Cardo-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Runen";src:url(runen.woff) format("woff");font-display:block}
+
+:root{
+  --nacht:#140a24;        /* Grund */
+  --tiefe:#1d1033;        /* Flaechen */
+  --arkan:#8a2be2;        /* Markenfarbe */
+  --glimmer:#c77dff;      /* Leuchten, Links */
+  --rune:#d9c8ff;         /* Runen, feine Linien */
+  --pergament:#efe8fb;    /* Text */
+  --nebel:#a597c2;        /* Nebentext */
+  --live:#ff4d6d;
+  --serif:"Cardo",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --breite:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--pergament);font:17px/1.6 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--glimmer);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--glimmer);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0}
+p{margin:0 0 1em}
+
+/* Sternenhimmel: feste Punkte, kein Bild noetig */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),
+   radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
+   radial-gradient(1.5px 1.5px at 64% 72%,#e5d4ff99 50%,transparent 51%),
+   radial-gradient(1px 1px at 34% 84%,#fff7 50%,transparent 51%),
+   radial-gradient(1px 1px at 90% 46%,#fff8 50%,transparent 51%),
+   radial-gradient(1.5px 1.5px at 22% 52%,#d9c8ff88 50%,transparent 51%),
+   radial-gradient(1px 1px at 52% 30%,#fff6 50%,transparent 51%),
+   radial-gradient(1px 1px at 6% 76%,#fff7 50%,transparent 51%),
+   radial-gradient(900px 700px at 80% -10%,#3c167055,transparent 70%),
+   radial-gradient(800px 600px at -10% 60%,#2a0f4a66,transparent 70%),
+   var(--nacht)}
+
+.wrap{width:min(var(--breite),100% - 40px);margin-inline:auto}
+
+/* ---------- Navigation ---------- */
+.kopf{position:sticky;top:0;z-index:10;background:#140a24d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #d9c8ff1a}
+.kopf .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pergament);font:700 22px var(--serif)}
+.marke img{width:34px;height:34px;border-radius:50%}
+.kopf nav{margin-left:auto;display:flex;gap:22px}
+.kopf nav a{color:var(--nebel);text-decoration:none;font-size:15px}
+.kopf nav a:hover{color:var(--pergament)}
+@media(max-width:700px){.kopf nav{display:none}}
+
+/* ---------- Hero mit Arkan-Portal ---------- */
+.hero{position:relative;padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
+.hero h1{font-size:clamp(84px,13vw,176px);letter-spacing:-.02em;line-height:.9;
+  background:linear-gradient(180deg,#fff 30%,#cdb4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px #8a2be255)}
+.hero .unter{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--rune);max-width:22ch;margin:18px 0 30px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--nebel);margin-bottom:28px}
+.status i{width:9px;height:9px;border-radius:50%;background:#6b5a8a;display:inline-block}
+.status.live{color:#fff}.status.live i{background:var(--live);box-shadow:0 0 0 0 #ff4d6d99;animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 10px #ff4d6d00}100%{box-shadow:0 0 0 0 #ff4d6d00}}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.knopf{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;
+  border:1px solid #d9c8ff40;color:var(--pergament);background:#ffffff08;transition:border-color .2s,background .2s}
+.knopf:hover{border-color:var(--glimmer);background:#c77dff14}
+.knopf.haupt{background:linear-gradient(135deg,#7b22d4,#a855f7);border-color:transparent;color:#fff;box-shadow:0 8px 30px #8a2be255}
+.knopf.haupt:hover{background:linear-gradient(135deg,#8a2be2,#b56cff)}
+.knopf svg{width:20px;height:20px;flex:none}
+
+.portal{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:end}
+.portal .glut{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#8a2be2aa,#8a2be200 70%);filter:blur(30px)}
+.portal svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.portal .r1{animation:dreh 90s linear infinite}
+.portal .r2{animation:dreh 140s linear infinite reverse}
+.portal text{font-family:"Runen",monospace;fill:var(--rune)}
+.portal img{position:absolute;inset:23%;width:54%;height:54%;border-radius:50%;box-shadow:0 0 60px #8a2be2aa,0 0 0 2px #c77dff66}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.portal{opacity:0;transform:scale(.96);animation:auftauchen 1.4s .1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes auftauchen{to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+  .hero{padding:28px 0 64px}
+  .hero .wrap{grid-template-columns:1fr;gap:8px}
+  .portal{order:-1;width:min(78vw,360px);justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .portal,.portal .r1,.portal .r2,.status.live i{animation:none;opacity:1;transform:none}
+}
+
+/* ---------- Abschnitte ---------- */
+.abschnitt{padding:88px 0;border-top:1px solid #d9c8ff14}
+.abschnitt h2{font-size:clamp(38px,5vw,60px);margin-bottom:18px}
+.lede{font-size:19px;color:var(--rune);max-width:60ch}
+
+/* Stream */
+.player{position:relative;aspect-ratio:16/9;margin-top:36px;border-radius:20px;overflow:hidden;background:
+  radial-gradient(circle at 50% 45%,#3a1766,#170c2a 70%);border:1px solid #d9c8ff26;box-shadow:0 30px 80px #0008}
+.player .vorhang{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.player .vorhang p{color:var(--nebel);font-size:14px;max-width:46ch;margin:14px auto 0}
+.player iframe,.player #twitch{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .mini{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;box-shadow:0 0 40px #8a2be2}
+@media(max-width:600px){.player:not(.geladen){aspect-ratio:auto;min-height:300px}.player .mini{width:60px;height:60px;margin-bottom:14px}}
+.unterzeile{margin-top:16px;color:var(--nebel);font-size:15px}
+
+/* Ueber mich */
+.ueber{max-width:760px}
+.ueber .text p{font-family:var(--serif);font-size:22px;line-height:1.55;max-width:34em}
+@media(max-width:760px){.ueber .text p{font-size:19px}}
+
+/* Addon: Grimoire-Seite */
+.grimoire{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:40px}
+.grimoire dl{margin:0;display:grid;gap:0}
+.grimoire .eintrag{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid #d9c8ff1f}
+.grimoire .eintrag:first-child{border-top:0;padding-top:0}
+.grimoire dt{grid-column:2;font:700 21px/1.2 var(--serif);color:#fff}
+.grimoire dd{grid-column:2;margin:0;color:var(--nebel)}
+.grimoire .rn{grid-row:span 2;font:26px/1 "Runen",monospace;color:var(--glimmer);padding-top:2px}
+.addon-box{background:linear-gradient(180deg,#24133d,#1a0e2e);border:1px solid #d9c8ff26;border-radius:24px;padding:32px;align-self:start;position:sticky;top:100px}
+.addon-box h3{font-size:34px;margin-bottom:8px}
+.addon-box p{color:var(--rune)}
+.addon-box .klein{font-size:14px;color:var(--nebel);margin:14px 0 0}
+@media(max-width:860px){.grimoire{grid-template-columns:1fr;gap:28px}.addon-box{position:static}}
+
+/* Discord */
+.discord{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.discord ul{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:12px}
+.discord li{display:flex;gap:12px;align-items:baseline;color:var(--rune)}
+.discord li::before{content:"ᛟ";font-family:"Runen",monospace;color:var(--glimmer);flex:none}
+.einladung{border-radius:24px;padding:28px;background:#5865f21a;border:1px solid #5865f255;text-align:center}
+.einladung img{width:96px;height:96px;border-radius:50%;margin:0 auto 14px}
+.einladung h3{font-size:28px}
+.einladung p{color:var(--nebel);margin:6px 0 20px}
+.einladung .knopf.haupt{background:#5865f2;box-shadow:0 8px 30px #5865f255}
+.einladung .knopf.haupt:hover{background:#6b77f5}
+@media(max-width:860px){.discord{grid-template-columns:1fr}}
+
+/* Fuss */
+.fuss{padding:48px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px solid #d9c8ff14;color:var(--nebel);font-size:15px}
+.fuss .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.fuss nav{display:flex;flex-wrap:wrap;gap:20px}
+.fuss a{color:var(--nebel);text-decoration:none}.fuss a:hover{color:var(--pergament)}
+.sozial{display:flex;gap:10px}
+.sozial a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #d9c8ff26;color:var(--rune)}
+.sozial a:hover{border-color:var(--glimmer);color:#fff}
+.sozial svg{width:20px;height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#start"><img src="logo.webp" alt="" width="34" height="34">Ruru</a>
+    <nav aria-label="Seitenbereiche">
+      <a href="#stream">Stream</a><a href="#ueber">Über mich</a><a href="#addon">AllYouNeed</a><a href="#discord">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ruru</h1>
+        <p class="unter">World of Warcraft auf Twitch und das Addon AllYouNeed für WoW Forever.</p>
+        <div class="status" id="status" aria-live="polite"><i></i><span>twitch.tv/xRuru__</span></div>
+        <div class="knoepfe">
+          <a class="knopf haupt" href="#stream">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Stream ansehen</a>
+          <a class="knopf" href="#discord">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord beitreten</a>
+        </div>
+      </div>
+
+      <div class="portal" aria-hidden="true">
+        <div class="glut"></div>
+        <svg class="ring r1" viewBox="0 0 600 600">
+          <defs><path id="kreisA" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs>
+          <circle cx="300" cy="300" r="286" fill="none" stroke="#d9c8ff" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle cx="300" cy="300" r="240" fill="none" stroke="#d9c8ff" stroke-opacity=".35" stroke-width="1.5"/>
+          <text font-size="28" letter-spacing="2"><textPath href="#kreisA" textLength="1640" lengthAdjust="spacing">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈ</textPath></text>
+        </svg>
+        <svg class="ring r2" viewBox="0 0 600 600">
+          <circle cx="300" cy="300" r="212" fill="none" stroke="#c77dff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 10"/>
+          <g fill="#c77dff"><circle cx="300" cy="88" r="4"/><circle cx="512" cy="300" r="4"/><circle cx="300" cy="512" r="4"/><circle cx="88" cy="300" r="4"/></g>
+        </svg>
+        <img src="logo.webp" alt="" width="480" height="480">
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="stream">
+    <div class="wrap">
+      <h2>Live auf Twitch</h2>
+      <p class="lede">Dungeons, Raids, Berufe und viel Zeit mit dem Chat. Schau vorbei, wenn ich live bin, und sag Hallo.</p>
+      <div class="player" id="player">
+        <div class="vorhang">
+          <div>
+            <img class="mini" src="logo.webp" alt="" width="84" height="84">
+            <button class="knopf haupt" id="laden" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Stream hier laden</button>
+            <p>Beim Laden überträgt dein Browser Daten an Twitch. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          </div>
+        </div>
+      </div>
+      <p class="unterzeile">Lieber direkt auf Twitch? <a href="https://twitch.tv/xRuru__" rel="noopener">twitch.tv/xRuru__ öffnen</a> und folgen, dann verpasst du keinen Stream.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="ueber">
+    <div class="wrap ueber">
+      <div class="text">
+        <h2>Über mich</h2>
+        <!-- ANPASSEN: Erzähl hier in deinen eigenen Worten von dir -->
+        <p>Ich bin Ruru. Auf meinem Kanal spiele ich World of Warcraft auf WoW Forever: Dungeons, Raids, Berufe und alles dazwischen. Der Chat ist dabei immer mittendrin.</p>
+        <p>Wenn ich nicht streame, arbeite ich an AllYouNeed, meinem eigenen Addon. Viele Ideen dafür entstehen direkt im Stream.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="addon">
+    <div class="wrap">
+      <h2>AllYouNeed</h2>
+      <p class="lede">Mein Addon für WoW Forever. Datenbank, Dungeon-Journal und Charakter-Infos in einem Fenster, komplett auf Deutsch und Englisch.</p>
+      <div class="grimoire">
+        <dl>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᚨ</span><dt>Datenbank</dt><dd>Items, Quests und NPCs von WoW Forever durchsuchen, auf Deutsch und Englisch.</dd></div>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᛞ</span><dt>Dungeon-Journal</dt><dd>Bosse und Beute aller Dungeons und Raids, mit 3D-Porträts der Bosse.</dd></div>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᛏ</span><dt>Pre-BiS</dt><dd>Die beste Ausrüstung vor dem Endgame, für jede Klasse und Spezialisierung.</dd></div>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᛒ</span><dt>Berufe</dt><dd>Skill-Up-Helfer und eine Einkaufsliste für alle Materialien.</dd></div>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᛗ</span><dt>Charakterfenster</dt><dd>GearScore, Verzauberungen und Sockel, auch beim Betrachten anderer Spieler.</dd></div>
+          <div class="eintrag"><span class="rn" aria-hidden="true">ᛉ</span><dt>Dungeon-Tracker</dt><dd>Zeigt im Dungeon, welche Bosse noch fehlen.</dd></div>
+        </dl>
+        <div class="addon-box">
+          <h3>Kostenlos herunterladen</h3>
+          <p>Installiere AllYouNeed über CurseForge. Updates kommen regelmäßig, oft mit Ideen aus dem Stream.</p>
+          <!-- ANPASSEN: Link zu deiner CurseForge-Seite -->
+          <a class="knopf haupt" href="https://www.curseforge.com/wow/addons/allyouneed" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Auf CurseForge laden</a>
+          <p class="klein">Quelloffen unter GPL-3.0. Fehler gefunden oder eine Idee? Schreib ein Ticket im Discord.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="discord">
+    <div class="wrap discord">
+      <div>
+        <h2>Ruru's Community</h2>
+        <p class="lede">Der Treffpunkt rund um den Stream und das Addon. Hier erfährst du zuerst, wann ich live gehe.</p>
+        <ul>
+          <li>Live-Benachrichtigung, sobald der Stream startet</li>
+          <li>Gruppensuche für Dungeons und Raids</li>
+          <li>Level, Erfolge und Giveaways</li>
+          <li>Hilfe zu AllYouNeed per Ticket</li>
+        </ul>
+      </div>
+      <div class="einladung">
+        <img src="logo.webp" alt="" width="96" height="96">
+        <h3>Ruru's Community</h3>
+        <p>Deutschsprachiger WoW-Discord</p>
+        <!-- ANPASSEN: Deine Discord-Einladung (Einladen → Link kopieren, „Läuft nie ab“) -->
+        <a class="knopf haupt" href="https://discord.gg/9zGJP3SGCy" rel="noopener">Discord beitreten</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div class="sozial">
+      <a href="https://twitch.tv/xRuru__" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.3 2 3 5.4v13.8h4.6V22h2.6l2.8-2.8h3.8l5.2-5.2V2H4.3Zm15.9 11.2-3 3h-4.6l-2.8 2.8v-2.8H6V3.8h14.2v9.4ZM17.3 7v5.2h-1.8V7h1.8Zm-4.8 0v5.2h-1.8V7h1.8Z"/></svg></a>
+      <!-- ANPASSEN: Dein TikTok-Name -->
+      <a href="https://www.tiktok.com/@xruru04" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8Z"/></svg></a>
+      <a href="https://discord.gg/9zGJP3SGCy" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+    </div>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <span>© 2026 Ruru. World of Warcraft ist eine Marke von Blizzard Entertainment.</span>
+  </div>
+</footer>
+
+<script>
+// Twitch erst nach Klick laden (Datenschutz). Danach zeigt der Status oben, ob du live bist.
+document.getElementById("laden").addEventListener("click", function () {
+  var player = document.getElementById("player");
+  player.classList.add("geladen");
+  player.innerHTML = '<div id="twitch"></div>';
+  var s = document.createElement("script");
+  s.src = "https://embed.twitch.tv/embed/v1.js";
+  s.onload = function () {
+    var embed = new Twitch.Embed("twitch", {
+      width: "100%", height: "100%", channel: "xruru__", layout: "video",
+      parent: [location.hostname || "localhost"]
+    });
+    embed.addEventListener(Twitch.Embed.VIDEO_READY, function () {
+      var p = embed.getPlayer(), st = document.getElementById("status");
+      p.addEventListener(Twitch.Player.ONLINE, function () { st.classList.add("live"); st.querySelector("span").textContent = "Gerade live auf Twitch"; });
+      p.addEventListener(Twitch.Player.OFFLINE, function () { st.classList.remove("live"); st.querySelector("span").textContent = "Gerade offline"; });
+    });
+  };
+  document.body.appendChild(s);
+});
+</script>
+</body>
+</html>
